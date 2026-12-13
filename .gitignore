@@ -1,0 +1,17 @@
+# Editors and operating systems
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+# Local environment
+.env
+.env.local
+# The provider binary built by `go build`, and GoReleaser's output
+/terraform-provider-credroster
+/dist/
+# Terraform working files (examples)
+**/.terraform/
+**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
