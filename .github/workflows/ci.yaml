@@ -27,5 +27,10 @@ jobs:
           terraform_wrapper: false
       - name: Examples are formatted
         run: terraform fmt -check -recursive examples
+      - name: Registry docs are up to date
+        run: |
+          go generate ./...
+          git diff --exit-code -- docs
+          test -z "$(git ls-files --others --exclude-standard docs)"
       - run: go test ./...
       - run: go build ./...

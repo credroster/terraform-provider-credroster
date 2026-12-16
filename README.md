@@ -11,8 +11,9 @@ versioned admin API changes, the matching resources change here.
 
 ## Install
 
-Published on the Terraform Registry as
-[`credroster/credroster`](https://registry.terraform.io/providers/credroster/credroster/latest):
+Installed from the Terraform Registry as
+[`credroster/credroster`](https://registry.terraform.io/providers/credroster/credroster/latest) (once its first
+release is published; see [releasing](docs/releasing.md)):
 
 ```hcl
 terraform {
@@ -86,6 +87,7 @@ Go is pinned in [`mise.toml`](mise.toml).
 ```
 mise exec -- go build -o terraform-provider-credroster .
 mise exec -- go vet ./... && mise exec -- go test ./...
+mise exec -- go generate ./...   # the Registry docs in docs/ (index, resources, data-sources) from the schema and examples/
 mise run lint                    # golangci-lint and terraform fmt (docs/code-style.md)
 ```
 
